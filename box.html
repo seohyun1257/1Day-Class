@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        #container {
+            position: relative;
+            width: 800px;
+            height: 500px;
+            border: 1px solid #ccc;
+            overflow: hidden;
+            margin-top: 20px;
+            background: #f9f9f9;
+        }
+
+        .box {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: skyblue;
+            border: 1px solid black;
+            border-radius: 8px;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+    <button id="dropBtn">박스 떨어뜨리기</button>
+    <div id="container"></div>
+    <div>박스 개수: <span id="countDisplay">0</span></div>
+    <script>
+        document.getElementById("dropBtn").addEventListener("click", () => {
+            const container = document.getElementById("container");
+            const countDisplay = document.getElementById("countDisplay");
+
+
+
+
+            const count = Math.floor(Math.random() * 6) + 5;
+            countDisplay.textContent = count;
+
+            for (let i = 0; i < count; i++) {
+
+                const box = document.createElement("div");
+                box.classList.add("box");
+
+
+                const randomX = Math.random() * (container.offsetWidth - 50);
+                box.style.left = `${randomX}px`;
+                box.style.top = `-60px`;
+
+                container.appendChild(box);
+
+
+                gsap.to(box, {
+                    y: container.offsetHeight + 60,
+                    duration: 2,
+                    ease: "bounce.out"
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

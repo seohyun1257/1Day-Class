@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .wave-text {
+            font-size: 40px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50vh;
+            white-space: pre; 
+        }
+
+        .wave-text span {
+            display: inline-block;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+    <div class="wave-text" id="wave">Hello World</div>
+    <script>
+        const text = document.getElementById("wave");
+        text.innerHTML = text.textContent
+            .split("")
+            .map((char) => `<span>${char}</span>`)
+            .join("");
+
+        gsap.fromTo(
+            "#wave span",
+            { y: 50, opacity: 0 },
+            {
+                y: 0,
+                opacity: 1,
+                duration: 1.5,
+                stagger: 0.1
+            })
+    </script>
+</body>
+
+</html>
